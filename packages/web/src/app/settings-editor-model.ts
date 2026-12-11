@@ -266,7 +266,7 @@ export function controlOf(row: SettingRow): "toggle" | "choice" | "number" {
 /** The values a row offers, with what to show for each. 0 is always among them: it means "not set". */
 export function valueChoicesOf(row: SettingRow): readonly SettingChoice[] {
     const choices =
-        row.choices ??
+        row.choices?.map((choice) => (choice.value === 0 && choice.label === "0" ? { value: 0, label: "—" } : choice)) ??
         Array.from({ length: row.highest - row.lowest + 1 }, (_unused, index) => ({ value: row.lowest + index, label: row.lowest + index === 0 ? "—" : String(row.lowest + index) }));
     return choices.some((choice) => choice.value === 0) ? choices : [{ value: 0, label: "—" }, ...choices];
 }

@@ -117,6 +117,14 @@ describe("rows of a tab", () => {
         expect(speedRow === undefined ? [] : valueChoicesOf(speedRow).map((choice) => choice.value)).toEqual([0, 10]);
     });
 
+    it("shows 0 of levels that upstream labels only in part as it shows 0 of plain levels", () => {
+        const plainRow = { place: "supportBuffs", key: "PLAIN", label: "", group: null, lowest: 0, highest: 2 } as const;
+        const partlyLabelledRow = { ...plainRow, key: "PARTLY", choices: [{ value: 0, label: "0" }, { value: 1, label: "1" }, { value: 2, label: "1 (+)" }] };
+
+        expect(valueChoicesOf(partlyLabelledRow)[0]).toEqual(valueChoicesOf(plainRow)[0]);
+        expect(valueChoicesOf(partlyLabelledRow).slice(1)).toEqual(partlyLabelledRow.choices.slice(1));
+    });
+
     it("narrows to what was typed and to what is set", () => {
         const rows = rowsOfTab(jobSettings, tab("support"));
         const withGospel: Character = { ...character, guildBuffs: { 5: 1 } };
