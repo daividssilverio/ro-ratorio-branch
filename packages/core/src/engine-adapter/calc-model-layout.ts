@@ -292,6 +292,19 @@ const placeholderSlotIdName = "CONF_ID_DUMMY";
 // instance of each exists, every status total the engine computes is NaN.
 // The construction can go when docs/upstream/support-buff-slot-ids.md lands
 // upstream; reading the slot numbers stays.
+/** Every value of a number setting with upstream's label for it, where upstream labels any; a value it does not label shows as the number. */
+function labelledNumberChoices(optionTexts: unknown, lowest: number, highest: number): PanelChoice[] | undefined {
+    if (typeof optionTexts !== "object" || optionTexts === null) {
+        return undefined;
+    }
+    const labelOfValue = optionTexts as Readonly<Record<number, unknown>>;
+    return Array.from({ length: highest - lowest + 1 }, (_, offset) => {
+        const value = lowest + offset;
+        const label = labelOfValue[value];
+        return { value, label: typeof label === "string" ? label : String(value) };
+    });
+}
+
 export async function assignAndReadSupportBuffSlotIds(): Promise<SupportBuffLayout> {
     const { CConfBase } = await import("../../../../vendor/ratorio/engine/ui/CConfBase.js");
     const controlTypes = await import("../../../../vendor/ratorio/engine/const/EnumControlType.js");
@@ -331,6 +344,9 @@ export async function assignAndReadSupportBuffSlotIds(): Promise<SupportBuffLayo
         const controlTypePosition = dataPosition("CONF_DATA_INDEX_CONTROL_TYPE");
         const lowestPosition = dataPosition("CONF_DATA_INDEX_MIN_VALUE");
         const highestPosition = dataPosition("CONF_DATA_INDEX_MAX_VALUE");
+        // Upstream labels some values of a number setting since 32a725a6 (レリギオ 6 is "5 (H.Plus100)"); earlier pins had no such position.
+        const optionTextsConstant = CConfBase["CONF_DATA_INDEX_OPTION_TEXTS"];
+        const optionTextsPosition = typeof optionTextsConstant === "number" ? optionTextsConstant : undefined;
         const nameOfPosition = new Map<number, string>();
         for (const [staticName, position] of Object.entries(SupportBuffSettings)) {
             if (staticName.startsWith(slotIdNamePrefix) && staticName !== placeholderSlotIdName && typeof position === "number") {
@@ -358,7 +374,8 @@ export async function assignAndReadSupportBuffSlotIds(): Promise<SupportBuffLayo
                 const lowest = dataRow[lowestPosition];
                 const highest = dataRow[highestPosition];
                 if (typeof lowest === "number" && typeof highest === "number") {
-                    settings.push({ name, label, section, control: "number", lowest, highest });
+                    const choices = labelledNumberChoices(optionTextsPosition === undefined ? undefined : dataRow[optionTextsPosition], lowest, highest);
+                    settings.push({ name, label, section, control: "number", lowest, highest, ...(choices === undefined ? {} : { choices }) });
                 }
             }
         }

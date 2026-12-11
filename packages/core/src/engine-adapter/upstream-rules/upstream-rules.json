@@ -90,14 +90,14 @@
             "what": "Which cards and enchants each socket of an item takes",
             "upstream": [
                 {
-                    "file": "engine/equip/hmcard.js",
-                    "function": "RebuildCardSelect",
-                    "fingerprint": "a1d777704c0b43f8"
+                    "file": "engine/equip/card-slot-choices.js",
+                    "function": "buildSlotChoice",
+                    "fingerprint": "d694156bdf95ef0b"
                 },
                 {
-                    "file": "engine/equip/hmcard.js",
-                    "function": "BuildUpCardSlotsMIG",
-                    "fingerprint": "70a778dee7d0b1ed"
+                    "file": "engine/equip/card-slot-choices.js",
+                    "function": "getSelectableCardIds",
+                    "fingerprint": "7235ed33e15702c7"
                 },
                 {
                     "file": "engine/equip/CShadowEquipController.js",

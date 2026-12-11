@@ -280,5 +280,12 @@
     "361": {"name":"Latent Release (Biolo XIX)","parts":[["潜在解放","Latent Release"],["(",""],["バイオロ","Biolo"],["XIX)",""]]},
     "362": {"name":"Latent Release (Hyper Novice XXIII)","parts":[["潜在解放","Latent Release"],["(",""],["ハイパーノービス","Hyper Novice"],["XXIII)",""]]},
     "363": {"name":"Latent Release (Meister XIX)","parts":[["潜在解放","Latent Release"],["(",""],["マイスター","Meister"],["XIX)",""]]},
-    "364": {"parts":[["火",""],["属性","Property"],["物理","Physical"],["攻撃","Attack"],["力 + 30%",""]]}
+    "364": {"parts":[["火",""],["属性","Property"],["物理","Physical"],["攻撃","Attack"],["力 + 30%",""]]},
+    "365": {"parts":[["ディメンショナル",""],["ブーツ","Boots"]]},
+    "366": {"parts":[["強欲な",""],["ゴブリン","Goblin"],["キング","King"]]},
+    "367": {"name":"Latent Release (Abyss Chaser XXIV)","parts":[["潜在解放","Latent Release"],["(",""],["アビスチェイサー","Abyss Chaser"],["XXIV)",""]]},
+    "368": {"name":"Latent Release (Cardinal XXV)","parts":[["潜在解放","Latent Release"],["(",""],["カーディナル","Cardinal"],["XXV)",""]]},
+    "369": {"name":"Latent Release (Night Watch XXIII)","parts":[["潜在解放","Latent Release"],["(",""],["ナイトウォッチ","Night Watch"],["XXIII)",""]]},
+    "370": {"name":"Latent Release (Hyper Novice XXVII)","parts":[["潜在解放","Latent Release"],["(",""],["ハイパーノービス","Hyper Novice"],["XXVII)",""]]},
+    "371": {"parts":[["半龍",""],["王","King"],["女メア＋悠遠なる天上の都",""]]}
 }

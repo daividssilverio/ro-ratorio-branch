@@ -1,6 +1,6 @@
 # Proposal: count shadow gear random options without the page's panel
 
-Status: not submitted. Verified on upstream `6cfd20f`. Target branch: `dev`.
+Status: not submitted. Verified on upstream `32a725a6`. Target branch: `dev`.
 
 ## Problem
 

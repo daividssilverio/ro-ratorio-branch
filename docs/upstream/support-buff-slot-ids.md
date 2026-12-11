@@ -1,6 +1,6 @@
 # Proposal: assign support-buff slot IDs without the page
 
-Status: not submitted. Verified on upstream `6cfd20f`. Target branch: `dev`.
+Status: not submitted. Verified on upstream `32a725a6`. Target branch: `dev`.
 
 ## Problem
 

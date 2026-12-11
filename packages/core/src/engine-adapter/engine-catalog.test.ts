@@ -232,6 +232,13 @@ describe("engine catalog", () => {
             { value: 3, label: "ｽｸﾛｰﾙ" },
         ]);
         expect(supportBuffs.find((buff) => buff.name === "BLESSING")?.choices).toBeUndefined();
+        // A number setting where upstream labels some values: the rest show as the number.
+        expect(supportBuffs.find((buff) => buff.name === "RERIGIO")).toMatchObject({ control: "number", lowest: 0, highest: 7 });
+        expect(supportBuffs.find((buff) => buff.name === "RERIGIO")?.choices?.slice(5)).toEqual([
+            { value: 5, label: "5" },
+            { value: 6, label: "5 (H.Plus100)" },
+            { value: 7, label: "5 (H.Plus200)" },
+        ]);
         expect(supportBuffs.filter((buff) => buff.control === "toggle").every((buff) => buff.lowest === 0 && buff.highest === 1)).toBe(true);
         expect(supportBuffs.every((buff) => engine.calcModelLayout.supportBuffLocations.get(buff.name)?.section === buff.section)).toBe(true);
         expect(new Set(supportBuffs.map((buff) => buff.name)).size).toBe(supportBuffs.length);
