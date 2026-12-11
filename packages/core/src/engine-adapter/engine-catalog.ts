@@ -1,5 +1,5 @@
 import { type EquipmentSlot, equipmentSlots, randomOptionsPerGearPiece, isShadowSlot, socketCountOfSlot, socketsPerGearPiece } from "../character-vocabulary.ts";
-import type { UpstreamEnchantOffer } from "../../../../vendor/ratorio/engine/equip/hmcard.js";
+import type { UpstreamEnchantOffer } from "../../../../vendor/ratorio/engine/equip/card-slot-choices.js";
 import type { CalcModelLayout, SupportBuffSetting } from "./calc-model-layout.ts";
 import type { CustomizationSection, NamedSetting, TargetSettingSection } from "./named-settings.ts";
 import type { EngineNames } from "./engine-names.ts";
@@ -255,7 +255,7 @@ export async function loadEngineCatalog(
     const { ITEM_KIND_KNIFE, ITEM_KIND_SWORD, ITEM_KIND_AXE, ITEM_KIND_KATAR, ITEM_KIND_FUMA } = await import("../../../../vendor/ratorio/engine/const/EnumItemKind.js");
     const { g_constDataManager } = await import("../../../../vendor/ratorio/engine/runtime/global.js");
     const { CONST_DATA_KIND_JOB, CONST_DATA_KIND_ENCHANT_LIST } = await import("../../../../vendor/ratorio/engine/const/EnumConstDataKind.js");
-    const { RebuildCardSelectSubCollectEnchListData } = await import("../../../../vendor/ratorio/engine/equip/hmcard.js");
+    const { RebuildCardSelectSubCollectEnchListData } = await import("../../../../vendor/ratorio/engine/equip/card-slot-choices.js");
     const { MigGetBorderFlagText } = await import("../../../../vendor/ratorio/engine/data/mig.itemsp.h.js");
     const { MIG_BORDER_FLAG_ID_OVER } = await import("../../../../vendor/ratorio/engine/const/EnumMigBorderFlagId.js");
     const { ItemObjNew, ITEM_ID_KAITEI_SHINDENNO_ZAIHO_CARD_ENCHANTABLE, ITEM_ID_ALPHA_CORE_CARD_ENCHANTABLE } = await import("../../../../vendor/ratorio/engine/equip/item.dat.js");

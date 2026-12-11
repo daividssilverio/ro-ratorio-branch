@@ -43,7 +43,7 @@ describe("performance customisation and monster settings", () => {
         expect(targetSettingSections.map((section) => targetSettings[section].length > 3)).toEqual([true, true, true]);
         expect(customizations.attack.find((setting) => setting.name === "ATK_PLUS")).toMatchObject({ control: "number", lowest: -500, highest: 500 });
         expect(customizations.attack.find((setting) => setting.name === "WEAPON_LEVEL")?.choices?.map((choice) => choice.value)).toEqual([0, 1, 2, 3, 4]);
-        expect(targetSettings.buffs.find((setting) => setting.name === "DAMAGE_DIVIDE")?.choices).toHaveLength(10);
+        expect(targetSettings.buffs.find((setting) => setting.name === "DAMAGE_DIVIDE")?.choices).toHaveLength(11);
         expect(Object.values(customizations).flat().filter((setting) => /^(DUMMY|BLANK)/.test(setting.name))).toEqual([]);
         // The "as player" table exports the values of two settings next to the settings themselves.
         expect(targetSettings.asPlayer.map((setting) => setting.name)).toEqual(expect.arrayContaining(["MAXHP", "ZOKUSEI", "SENTO_AREA", "SHUZOKU"]));
@@ -86,9 +86,9 @@ describe("performance customisation and monster settings", () => {
             { kind: "customizationValueNotOffered", section: "attack", name: "ATK_PLUS", value: 501 },
             { kind: "customizationValueNotOffered", section: "attack", name: "WEAPON_LEVEL", value: 5 },
         ]);
-        expect(issuesOf(against({ buffs: { NO_SUCH_SETTING: 1, DAMAGE_DIVIDE: 10 } }))).toEqual([
+        expect(issuesOf(against({ buffs: { NO_SUCH_SETTING: 1, DAMAGE_DIVIDE: 11 } }))).toEqual([
             { kind: "unknownTargetSetting", section: "buffs", name: "NO_SUCH_SETTING" },
-            { kind: "targetSettingValueNotOffered", section: "buffs", name: "DAMAGE_DIVIDE", value: 10 },
+            { kind: "targetSettingValueNotOffered", section: "buffs", name: "DAMAGE_DIVIDE", value: 11 },
         ]);
     });
 

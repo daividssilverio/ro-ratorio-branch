@@ -600,7 +600,7 @@ declare module "*/vendor/ratorio/engine/savedata/CSaveDataUnit.js" {
     export const SAVE_DATA_UNIT_TYPE_CHARA: number;
 }
 
-declare module "*/vendor/ratorio/engine/equip/hmcard.js" {
+declare module "*/vendor/ratorio/engine/equip/card-slot-choices.js" {
     /** One enchant an item's socket takes: the enchant list it comes from, its card ID, and the refine it asks for, if any. */
     export type UpstreamEnchantOffer = readonly [enchantListId: number, cardId: number, condition: { refinedBorderBase?: number; refinedBorderFlag?: number }];
     /**

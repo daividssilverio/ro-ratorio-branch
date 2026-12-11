@@ -1,6 +1,6 @@
 {
     "description": "Level 200 Spirit Handler, Tiger Slash 7, against ファイアループ: a real character in +8 デイブレイク・スターゲイザー with 星座の印章 and its three enchants.",
-    "upstreamCommit": "47f40e3",
+    "upstreamCommit": "32a725a6",
     "targetMonsterId": 2373,
     "status": { "jobId": 85, "baseLv": 200, "jobLv": 30, "str": 110, "agi": 90, "vit": 111, "dex": 120, "int": 110, "luk": 1, "speedPot": 0 },
     "weapon": { "type": 9, "zokusei": 0, "atkPlus": 4, "transcendence": 0, "weapon2Type": 0, "weapon2AtkPlus": 0, "weapon2Transcendence": 0 },
@@ -21,6 +21,6 @@
         "timeItemsSwitchedOff": {},
         "bonusStatus": { "6": 2, "7": 3, "8": 2, "9": 4, "10": 2, "11": 3 }
     },
-    "shownByUpstreamPage": { "averageDamagePerAttack": 437362, "averageDamagePerSecond": 539953 },
-    "calculatedOnUpstreamPage": { "averageDamagePerAttack": 437362, "averageDamagePerSecond": 539953, "attacksToKill": 39, "secondsToKill": 31.590000000000003 }
+    "shownByUpstreamPage": { "averageDamagePerAttack": 680792, "averageDamagePerSecond": 840483 },
+    "calculatedOnUpstreamPage": { "averageDamagePerAttack": 680792, "averageDamagePerSecond": 840483, "attacksToKill": 25, "secondsToKill": 20.25 }
 }

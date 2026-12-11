@@ -1,6 +1,6 @@
 {
     "description": "Level 200 Spirit Handler, Tiger Slash 7, against ファイアループ: the root of a real character's upgrade tree.",
-    "upstreamCommit": "47f40e3",
+    "upstreamCommit": "32a725a6",
     "targetMonsterId": 2373,
     "status": { "jobId": 85, "baseLv": 200, "jobLv": 30, "str": 110, "agi": 90, "vit": 111, "dex": 120, "int": 110, "luk": 1, "speedPot": 0 },
     "weapon": { "type": 9, "zokusei": 0, "atkPlus": 4, "transcendence": 0, "weapon2Type": 0, "weapon2AtkPlus": 0, "weapon2Transcendence": 0 },
@@ -21,6 +21,6 @@
         "timeItemsSwitchedOff": {},
         "bonusStatus": { "6": 2, "7": 3, "8": 2, "9": 4, "10": 2, "11": 3 }
     },
-    "shownByUpstreamPage": { "averageDamagePerAttack": 401115, "averageDamagePerSecond": 691579 },
-    "calculatedOnUpstreamPage": { "averageDamagePerAttack": 401115, "averageDamagePerSecond": 691579, "attacksToKill": 42, "secondsToKill": 24.36 }
+    "shownByUpstreamPage": { "averageDamagePerAttack": 624412, "averageDamagePerSecond": 1076573 },
+    "calculatedOnUpstreamPage": { "averageDamagePerAttack": 624412, "averageDamagePerSecond": 1076573, "attacksToKill": 27, "secondsToKill": 15.659999999999998 }
 }
